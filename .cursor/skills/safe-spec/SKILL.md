@@ -99,9 +99,10 @@ Siga as etapas **nesta ordem**. Atualize `progress.md` ao terminar cada etapa **
 
 Antes de escrever a spec, liste as decisões de produto em aberto (prazo, o que é gravado, o que a tela mostra, o que fica de fora). Traga cada uma ao usuário com a escolha concreta proposta.
 
-- Decisão de produto fechada entra em **Decisões fechadas**.
-- Decisão técnica com **Volta atrás? não** também passa pelo usuário nesta etapa.
+- Decisão de produto fechada entra em **Decisões fechadas** da spec.
+- Decisão técnica que muda o resultado ou é cara de desfazer entra em **Decisões técnicas** da spec. As com **Volta atrás? não** também passam pelo usuário nesta etapa.
 - Não invente escolha de produto. Espere a resposta.
+- Não copie essas decisões para o `progress.md`. O progresso só registra o que o agente decidir **durante a execução** de cada tarefa.
 
 ### 3. Escrever `spec.md`
 
@@ -290,8 +291,10 @@ Só depois do spec completo (validado, desafiado, corrigido, `challenge.md` apag
 
 - etapas do spec
 - o que foi concluído
-- decisões tomadas em cada etapa
+- decisões que o agente tomou **durante a execução** de cada tarefa (como implementar, qual caminho no código daquele momento, o que fazer quando o plano encontra o repositório real)
 - estado atual e próximo passo
+
+Decisão de negócio e decisão técnica ficam na spec (`Decisões fechadas` e `Decisões técnicas`). O `progress.md` aponta para a spec; não as reescreve.
 
 Uma sessão compactada precisa conseguir recuperar o trabalho só com `progress.md` + git.
 
@@ -302,8 +305,8 @@ O **como** no código nasce aqui, lendo o código **deste momento**. Não copie 
 Implemente slice a slice, na ordem do spec.
 
 - Ao terminar cada slice, rode a verificação do projeto e confira o fluxo no navegador.
-- Atualize `progress.md` com o que foi feito, as escolhas de implementação (arquivos, funções, testes), os comandos rodados e os hashes de commit.
-- Não mude regra de negócio, contrato ou modelo de dados sem atualizar `spec.md` e registrar a decisão.
+- Atualize `progress.md` com o que foi feito, as decisões de execução (arquivos, funções, testes, caminho escolhido na hora), os comandos rodados e os hashes de commit.
+- Não mude regra de negócio, decisão técnica, contrato ou modelo de dados sem atualizar `spec.md`. No `progress.md`, registre só que a spec mudou e por quê.
 
 ### 10. Validação final (`validation.md`) — duas passagens, subagente independente
 

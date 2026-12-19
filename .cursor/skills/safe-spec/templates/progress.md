@@ -12,7 +12,9 @@ Challenge: apagado após correções (`challenge.md` não deve existir)
 
 ## Etapas do spec
 
-| Etapa | Concluída? | O que foi feito | Decisões |
+Decisões de negócio e técnicas: ver `spec.md` (`Decisões fechadas` e `Decisões técnicas`). Aqui só entra o que o agente decidiu durante a execução.
+
+| Etapa | Concluída? | O que foi feito | Decisões de execução |
 | --- | --- | --- | --- |
 | Pastas e contexto | | | |
 | Decisões de produto com o usuário | | | |
@@ -27,7 +29,7 @@ Challenge: apagado após correções (`challenge.md` não deve existir)
 
 O como no código mora aqui, não na spec. Atualize depois de ler o repositório deste momento.
 
-| Slice | Concluído? | Critérios | Como foi feito (arquivos, funções, testes) | Comandos | Commits |
+| Slice | Concluído? | Critérios | Decisões de execução (arquivos, funções, testes, caminho escolhido na hora) | Comandos | Commits |
 | --- | --- | --- | --- | --- | --- |
 | S1 | | CA-01… | | | |
 | S2 | | | | | |
@@ -40,9 +42,11 @@ O como no código mora aqui, não na spec. Atualize depois de ler o repositório
 | Correções | | | |
 | 2 | | | `validation.md` |
 
-## Decisões posteriores ao spec
+## Decisões de execução posteriores
 
-1. … — motivo — impacto no spec (se houver, `spec.md` foi atualizado)
+Só decisões tomadas na hora de executar. Se uma decisão de negócio ou técnica mudou, atualize a spec e anote aqui apenas o ponteiro.
+
+1. … — motivo — se a spec mudou: `spec.md` atualizado
 
 ## Git
 
