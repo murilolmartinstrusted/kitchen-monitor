@@ -6,7 +6,7 @@ Challenge: apagado após correções (`challenge.md` não deve existir)
 
 ## Estado atual
 
-- Etapa atual: <preparar | spec | validação do script | desafio | correção | progresso | implementação | validação passagem 1 | correção pós-validação | validação passagem 2 | concluído>
+- Etapa atual: <preparar | decisões de produto | spec | check_spec | desafio | correção | progresso | implementação | validação passagem 1 | correção pós-validação | validação passagem 2 | concluído>
 - Próximo passo: …
 - Última compactação conferida: <data/hora> — `progress.md` relido; `git log` e `gh` conferidos
 
@@ -15,18 +15,22 @@ Challenge: apagado após correções (`challenge.md` não deve existir)
 | Etapa | Concluída? | O que foi feito | Decisões |
 | --- | --- | --- | --- |
 | Pastas e contexto | | | |
+| Decisões de produto com o usuário | | | |
 | Escrita de `spec.md` | | | |
-| Script `validate_spec.py` | | | |
+| Script `check_spec.py` | | | |
 | Desafio (`challenge.md`) | | | |
 | Correção + exclusão de `challenge.md` | | | |
+| Proposta de CLAUDE.md, se houver | | | |
 | `progress.md` inicial | | | |
 
 ## Implementação
 
-| Fatia | Concluída? | Teste ponta a ponta | Commits |
-| --- | --- | --- | --- |
-| Fatia 1 | | | |
-| Fatia 2 | | | |
+O como no código mora aqui, não na spec. Atualize depois de ler o repositório deste momento.
+
+| Slice | Concluído? | Critérios | Como foi feito (arquivos, funções, testes) | Comandos | Commits |
+| --- | --- | --- | --- | --- | --- |
+| S1 | | CA-01… | | | |
+| S2 | | | | | |
 
 ## Validação
 

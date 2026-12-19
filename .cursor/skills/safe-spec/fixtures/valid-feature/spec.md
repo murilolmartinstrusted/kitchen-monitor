@@ -1,37 +1,91 @@
-# Spec: Fixture válida do safe-spec
+# Spec: Conferir o check_spec com uma fixture
 
-## O que será feito
+O autor da skill valida um spec.md no modelo completo.
+A regra central é aceitar spec válido e recusar spec incompleto.
+O efeito colateral é falhar quando uma regra fica sem critério de aceite.
 
-Esta fixture mínima prova que o script de validação aceita um spec completo. Não descreve uma feature de produto do Kitchen Monitor.
+## Por quê
 
-## Por que
+Hoje o spec curto demais não sobrevive semanas parado como issue.
+Quem pega a issue depois mistura regra de negócio com detalhe de código.
+Com este modelo, o porquê, as regras e o contrato ficam congelados.
+O como no código nasce só na implementação, lendo o repositório daquele dia.
 
-O skill precisa de um spec estruturalmente válido para exercitar o validador sem implementar uma feature real.
+## Decisões fechadas
 
-## Contexto
+| Decisão | Escolha | Por quê |
+| --- | --- | --- |
+| Onde vive a fixture | Dentro da skill, fora da pasta de specs de produto | Evita criar spec de feature só para testar o script. |
 
-O repositório Kitchen Monitor usa Next.js e pnpm. Os comandos atuais são `pnpm lint` e `pnpm build`. Esta fixture não altera código da aplicação.
+## Regras
 
-## Requisitos de conclusão
+**R1. Spec válido passa.** O sistema deve aceitar um spec.md que segue este modelo. Exemplo: fixture completa → código 0.
 
-1. R1 — O script `validate_spec.py` termina com código 0 para este arquivo.
-2. R2 — Todas as seções obrigatórias permanecem preenchidas, sem placeholder.
+**R2. Spec inválido falha.** Se faltar seção obrigatória, então o sistema deve recusar o spec e listar o erro. Exemplo: spec sem Regras → código diferente de 0, nada é gravado.
 
-## Fatias verticais
+## Critérios de aceite
 
-### Fatia 1: Validar fixture completa
+Valores padrão: fixture válida completa neste modelo; fixture inválida sem as seções obrigatórias.
 
-**Objetivo:** o validador lê este spec e aceita a estrutura.
+| ID | Slice | Regra | Quando… | Então… |
+| --- | --- | --- | --- | --- |
+| CA-01 | S1 | R1 | o check_spec lê a fixture válida | código 0 e VALID |
+| CA-02 | S2 | R2 | o check_spec lê a fixture inválida | código diferente de 0 e lista de erros |
 
-**Teste ponta a ponta:** rodar `python3 .cursor/skills/safe-spec/scripts/validate_spec.py .cursor/skills/safe-spec/fixtures/valid-feature/spec.md` e obter código de saída 0.
+## Fora do escopo
 
-**Critério de pronto:** o comando imprime sucesso e não lista erro.
+- Implementar feature de produto do Kitchen Monitor.
+- Limitação aceita: a fixture não exercita API real. Mitigação: o self-test cobre a estrutura. Correção futura: o primeiro spec de feature real.
 
-## Decisões
+## Decisões técnicas
 
-1. D1 — Decisão: manter a fixture dentro da skill, fora de `specs/`. Motivo: não criar spec de feature de produto só para testar o script. Alternativas descartadas: gravar um spec de exemplo em `specs/`.
+| Decisão | Por quê | Alternativa descartada | Volta atrás? |
+| --- | --- | --- | --- |
+| O check_spec confere estrutura, não comportamento de produto | A fixture só prova o validador | Rodar o app | sim |
 
-## Comandos de teste
+## Modelo de dados
 
-- Fixture: `python3 .cursor/skills/safe-spec/scripts/validate_spec.py .cursor/skills/safe-spec/fixtures/valid-feature/spec.md`
-- Repositório: `pnpm lint`
+Não se aplica: a fixture não cria nem altera tabela.
+
+## Contrato da API
+
+Não se aplica: a fixture não expõe endpoint.
+
+## Slices verticais
+
+Cada slice atravessa banco → API → tela, termina com a verificação do projeto passando e o fluxo conferido no navegador, e vira um commit.
+
+### S1. Aceitar spec válido
+
+Entrega: o autor da skill vê o check_spec aceitar a fixture válida.
+Critérios: CA-01 prova R1.
+Muda: nenhum dado persistido; nenhum endpoint; a verificação do skill passa a usar este modelo.
+No navegador: não há tela de produto; a conferência é o comando do check_spec.
+
+### S2. Recusar spec inválido
+
+Entrega: o autor da skill vê o check_spec recusar a fixture inválida.
+Critérios: CA-02 prova R2.
+Muda: nenhum dado persistido; nenhum endpoint; a recusa lista seções faltando.
+No navegador: não há tela de produto; a conferência é o comando do check_spec.
+
+## Diagrama end-to-end
+
+```mermaid
+sequenceDiagram
+    participant Autor
+    participant Skill
+    participant Check
+    Note over Autor,Check: aceita fixture válida (S1)
+    Autor->>Skill: pede para validar o spec
+    Skill->>Check: lê o spec
+    Check-->>Skill: código 0
+    Note over Autor,Check: recusa fixture inválida (S2)
+    Autor->>Skill: pede para validar spec incompleto
+    Skill->>Check: lê o spec
+    alt falta seção obrigatória
+        Check-->>Skill: código diferente de 0
+    else spec completo
+        Check-->>Skill: código 0
+    end
+```

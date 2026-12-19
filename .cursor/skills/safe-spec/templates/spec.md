@@ -1,50 +1,92 @@
-# Spec: <título da feature>
+# Spec: <nome da feature>
 
-## O que será feito
+<2 a 4 linhas: quem faz o quê, a regra central e o efeito colateral principal.>
 
-Descreva o resultado observável da tarefa. Foque em regras de negócio, não em lista de arquivos.
+## Por quê
 
-## Por que
+<Três a seis linhas: o problema de hoje, quem sente e o que muda para ele com a feature. Se reaproveita um conceito que já existe no domínio, cite o conceito, não o arquivo.>
 
-Explique o motivo da tarefa: dor, risco, pedido ou regra operacional.
+## Decisões fechadas
 
-## Contexto
+| Decisão | Escolha | Por quê |
+| --- | --- | --- |
+| <tema da decisão de produto> | <escolha concreta, não a pergunta> | <o que a escolha protege ou o que a alternativa custaria> |
 
-Estado atual do produto e do código. Cite fluxos, telas, APIs e restrições reais. Toda afirmação sobre o código deve poder ser conferida no repositório.
+## Regras
 
-## Requisitos de conclusão
+**R1. <nome curto>.** <Molde EARS: Sempre / Quando / Enquanto / Se… então / Onde>. Exemplo: <valores reais → resultado>.
 
-1. R1 — requisito verificável
-2. R2 — requisito verificável
+**R2. <nome curto>.** Se <condição>, então o sistema deve <resposta e se algo é gravado>. Exemplo: <valores reais → recusa>.
 
-## Fatias verticais
+Precedência das recusas: R2 → R1.
 
-### Fatia 1: <nome>
+## Critérios de aceite
 
-**Objetivo:** o que fica pronto e observável ao terminar esta fatia.
+Valores padrão: <setup e dados de teste do projeto usados nos exemplos>.
 
-**Teste ponta a ponta:** como provar o fluxo completo desta fatia (comando, passos e resultado esperado).
+| ID | Slice | Regra | Quando… | Então… |
+| --- | --- | --- | --- | --- |
+| CA-01 | S1 | R1 | <ação ou estado, com valores concretos> | <resultado observável: status, corpo, banco, tela> |
+| CA-02 | S1 | R2 | <entrada ou estado que dispara a recusa> | <erro do contrato; banco inalterado> |
+| CA-03 | S2 | — | <entrada inválida> | <400 do contrato> |
 
-**Critério de pronto:** condição objetiva para considerar a fatia concluída.
+## Fora do escopo
 
-### Fatia 2: <nome>
+- <o que fica de fora>
+- Limitação aceita: <segurança, fuso, concorrência>. Mitigação desta feature: <…>. Correção futura: <…>.
 
-**Objetivo:** …
+## Decisões técnicas
 
-**Teste ponta a ponta:** …
+| Decisão | Por quê | Alternativa descartada | Volta atrás? |
+| --- | --- | --- | --- |
+| <efeito, não forma no código> | <por quê> | <alternativa> | sim |
+| <efeito irreversível> | <por quê> | <alternativa> | não: <o que trava> |
 
-**Critério de pronto:** …
+## Modelo de dados
 
-## Decisões
+Não se aplica: <motivo, se a feature não cria nem altera dado persistido>.
 
-1. D1 — Decisão: … Motivo: … Alternativas descartadas: …
-2. D2 — Decisão: … Motivo: … Alternativas descartadas: …
+Se aplicar: tabela Coluna | Tipo | Slice | Observação com o nome real da tabela e da coluna; invariantes entre colunas; ### Migrações em texto, uma por slice, dizendo o que acontece com as linhas que já existem; ### Dados de teste só quando um critério depende disso. Sem SQL e sem comando de gerador.
 
-## Comandos de teste
+## Contrato da API
 
-Liste os comandos reais do repositório e os de cada fatia.
+Não se aplica: <motivo, se a feature não cria nem altera endpoint>.
 
-- Repositório: `pnpm lint`
-- Repositório: `pnpm build`
-- Fatia 1: `<comando ou passos>`
-- Fatia 2: `<comando ou passos>`
+Se aplicar: um bloco ### MÉTODO /caminho (Sx: novo|muda) por endpoint; corpo com tipos e limites em palavras; sucesso em jsonc comentando o slice de cada campo novo; tipos união em TypeScript só para o contrato; tabela Status | code | Quando | Corpo além de code e message | message, cada linha apontando a regra.
+
+## Slices verticais
+
+Cada slice atravessa banco → API → tela, termina com a verificação do projeto passando e o fluxo conferido no navegador, e vira um commit.
+
+### S1. <título>
+
+Entrega: <o que o usuário passa a ver ou fazer>.
+Critérios: CA-01 e CA-02 provam R1 e R2.
+Muda: <banco, API e tela pelo nome do conceito e do campo; sem arquivo, função, componente ou teste>.
+No navegador: <o que o fluxo e2e confere, em comportamento>.
+
+### S2. <título>
+
+Entrega: <…>.
+Critérios: CA-03 prova o contrato.
+Muda: <…>.
+No navegador: <…>.
+
+## Diagrama end-to-end
+
+```mermaid
+sequenceDiagram
+    participant Ator
+    participant Tela
+    participant API
+    participant Banco
+    Note over Ator,Banco: jornada (S1)
+    Ator->>Tela: ação
+    Tela->>API: pedido
+    API->>Banco: grava o conceito
+    alt recusa da regra
+        API-->>Tela: erro do contrato
+    else sucesso
+        API-->>Tela: resposta
+    end
+```

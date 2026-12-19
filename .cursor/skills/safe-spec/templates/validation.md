@@ -6,19 +6,32 @@ Spec: `specs/<feature-slug>/spec.md`
 
 ## Comandos executados
 
-| Fatia | Comando | Resultado |
+| Slice | Comando | Resultado |
 | --- | --- | --- |
-| Fatia 1 | | passou/falhou |
-| Fatia 2 | | passou/falhou |
+| S1 | | passou/falhou |
+| S2 | | passou/falhou |
 | Repositório | `pnpm lint` | |
 | Repositório | `pnpm build` | |
 
-## Requisitos
+## Critérios de aceite
 
-| ID | Requisito | Atendido? | Prova (arquivo:linha) |
+| ID | Slice | Regra | Atendido? | Prova (arquivo:linha) |
+| --- | --- | --- | --- | --- |
+| CA-01 | S1 | R1 | sim/não | `caminho:linha` |
+| CA-02 | S1 | R2 | sim/não | `caminho:linha` |
+
+## Regras
+
+| ID | Atendida? | Critérios que a provam | Prova (arquivo:linha) |
 | --- | --- | --- | --- |
-| R1 | | sim/não | `caminho:linha` |
-| R2 | | sim/não | `caminho:linha` |
+| R1 | | CA-01 | `caminho:linha` |
+
+## Contrato e dados
+
+| Item | Atendido? | Prova (arquivo:linha) |
+| --- | --- | --- |
+| Endpoint / campo / erro | | |
+| Coluna / invariante / migração | | |
 
 ## Testes
 
